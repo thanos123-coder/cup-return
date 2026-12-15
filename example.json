@@ -1,0 +1,26 @@
+{
+  "settings": [
+    {
+      "opening": 100,
+      "lag": 1,
+      "returnPercent": 58
+    }
+  ],
+  "hours": [
+    {
+      "period": "Noon",
+      "demand": 70,
+      "capacity": 0
+    },
+    {
+      "period": "1 pm",
+      "demand": 60,
+      "capacity": 20
+    },
+    {
+      "period": "2 pm",
+      "demand": 18,
+      "capacity": 35
+    }
+  ]
+}

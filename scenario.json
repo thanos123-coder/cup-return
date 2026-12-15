@@ -1,0 +1,42 @@
+{
+  "title": "More cups ready at one",
+  "note": "Staff can release 30 cups at 1 pm, up from 20. Those cups join 30 already ready, covering all 60 requests and bringing the minimum opening stock down to 100.",
+  "input": {
+    "settings": [
+      {
+        "opening": 100,
+        "lag": 1,
+        "returnPercent": 58
+      }
+    ],
+    "hours": [
+      {
+        "period": "Noon",
+        "demand": 70,
+        "capacity": 0
+      },
+      {
+        "period": "1 pm",
+        "demand": 60,
+        "capacity": 30
+      },
+      {
+        "period": "2 pm",
+        "demand": 18,
+        "capacity": 35
+      }
+    ]
+  },
+  "table": "summary",
+  "expected": [
+    {
+      "opening": 100,
+      "requiredOpening": 100,
+      "extraNeeded": 0,
+      "hasShortage": false,
+      "firstShortage": "None",
+      "firstShortageRow": "",
+      "unmet": 0
+    }
+  ]
+}

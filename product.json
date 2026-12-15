@@ -1,0 +1,33 @@
+{
+  "name": "Cup Return",
+  "slug": "cup-return",
+  "job": "Estimate the reusable cup stock an event needs when returns arrive in waves and only some cups reenter circulation each hour.",
+  "category": "Community operations",
+  "color": "#275898",
+  "tint": "#e4effe",
+  "story": "You manage an event cup pool with 100 ready cups and demand of 70 then 60. If 40 cups return before hour two but only 20 become ready, the second hour falls ten cups short.",
+  "tables": {
+    "settings": "One row with opening ready cups, lag as a positive whole number of hours before returns and returnPercent as the expected percentage returning from each issued batch, from 0 to 100.",
+    "hours": "One row per consecutive hour in order with a unique period label, demand in cups requested and capacity as the whole number of returned cups staff can release for reuse that hour."
+  },
+  "method": "At each hour add returns from the batch issued lag hours earlier, rounding down. Release up to capacity from accumulated returns, then fulfill demand from ready stock. Carry both inventories forward. Repeat assuming full demand was served to compute the minimum opening stock from the largest cumulative issue deficit. Use at most 720 hourly rows.",
+  "handoff": "Check timeline for issued, returned, queued, ready and unmet cups. Use summary for the first shortage and required opening stock. Raise the lag or lower capacity to test a slower turnaround.",
+  "limits": "Expected percentages are estimates. Only staff-approved ready cups belong in capacity. The model supplies no preparation or hygiene instructions.",
+  "checks": "With a one-hour lag and 58 percent returns, 70 issues yield 40 returns and the example needs 110 opening cups. Zero returns require the entire event demand upfront.",
+  "pilot": "Compare hourly estimates with actual counts and measure peak stock error and the timing of the first shortage.",
+  "review": {
+    "change": "Added lower and higher return-rate trials, including a check of whether the smallest successful one-hour increase still covers demand.",
+    "guide": "Use returnSensitivity to compare opening stock and unmet demand five percentage points either side of the entered rate, bounded by zero and one hundred. A blank trialPeriod means there is no positive successful increase to retest.",
+    "test": "With one hundred cups issued and 29 needed next hour, raising release capacity from 24 to 29 works at a 29 percent return rate. At 24 percent it leaves a five-cup gap.",
+    "limit": "The two extra rates are illustrative. Each keeps lag and hourly demand fixed and retests the same capacity increase selected at the entered rate."
+  },
+  "upgrade": {
+    "table": "capacityOptions",
+    "title": "Test extra capacity in one hour",
+    "guide": "Check minimumIncrease for the smallest rise in that hour’s capacity that would cover the whole day. A blank means changing only that hour cannot suffice. Compare bestRequiredOpening with the current opening quantity.",
+    "example": "At 1 pm, increasing capacity from 20 to 30 lowers required opening stock from 110 to 100. Extra capacity at 2 pm cannot fix an earlier shortage.",
+    "change": "Added independent hourly capacity trials with the smallest successful increment and the best attainable opening requirement.",
+    "limit": "Trials assume full demand, fixed return rates and a capacity limit of one million cups per hour. Extra capacity must be feasible for staff."
+  },
+  "tip": "Check the shortage flag and first row number if a period is named None. Cups waiting in the return queue become usable only after release."
+}
